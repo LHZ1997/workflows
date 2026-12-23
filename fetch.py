@@ -126,7 +126,7 @@ if __name__ == "__main__":
                     seen.add(t)
                     items.append((w, t, l, name))
         except Exception as ex:
-            print(name, "抓取失败:", ex)
+            print("AI 筛选失败:", repr(ex), getattr(ex, "read", lambda: b"")().decode(errors="ignore")[:800])
             failed.append(name)
     if not items:
         raise SystemExit("没有抓到内容，保留上次的页面")
