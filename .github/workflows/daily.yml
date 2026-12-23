@@ -17,6 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 fetch.py
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
